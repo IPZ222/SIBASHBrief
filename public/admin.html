@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Адмін - SIBASH Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #F5F3EE; --surface: #FFFFFF; --surface2: #EDEBE5; --border: #D8D5CC; --border2: #C8C4BB;
+  --text: #1A1916; --text2: #5C5A55; --text3: #9A978F;
+  --accent: #1E3A5F; --accent-light: #EBF0F7; --accent-mid: #5B82A8;
+  --green: #1D6B4A; --green-bg: #E5F2EC;
+  --amber: #8A5A00; --amber-bg: #FEF3DA;
+  --red: #8A1A1A; --red-bg: #FDEAEA;
+  --radius: 12px; --radius-sm: 8px;
+  --shadow: 0 2px 16px rgba(0,0,0,0.06);
+}
+body { font-family: 'Onest', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+header {
+  background: var(--accent); color: #fff; padding: 22px 40px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.logo { font-family: 'Unbounded', sans-serif; font-size: 17px; font-weight: 700; }
+.logo span { color: #7EB8E8; }
+.logo small { font-family: 'Onest', sans-serif; font-size: 11px; color: rgba(255,255,255,0.5); font-weight: 300; margin-left: 8px; }
+
+#login-screen {
+  max-width: 400px; margin: 80px auto; padding: 0 20px;
+  background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border);
+  box-shadow: var(--shadow); padding: 40px;
+}
+#login-screen h2 { font-family: 'Unbounded', sans-serif; font-size: 16px; margin-bottom: 6px; color: var(--accent); }
+#login-screen p { font-size: 13px; color: var(--text3); margin-bottom: 24px; }
+input[type=password] {
+  width: 100%; padding: 11px 14px; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); font-size: 14px; font-family: 'Onest', sans-serif;
+  background: var(--surface); color: var(--text); outline: none; margin-bottom: 12px;
+  transition: border .2s, box-shadow .2s;
+}
+input[type=password]:focus { border-color: var(--accent-mid); box-shadow: 0 0 0 3px var(--accent-light); }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 32px 20px; }
+
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+.stat-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px 20px; box-shadow: var(--shadow);
+}
+.stat-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 500; margin-bottom: 6px; }
+.stat-val { font-family: 'Unbounded', sans-serif; font-size: 24px; font-weight: 700; color: var(--accent); }
+
+.toolbar {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 16px; gap: 12px; flex-wrap: wrap;
+}
+.toolbar input[type=text] {
+  padding: 9px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font-size: 13px; font-family: 'Onest', sans-serif; background: var(--surface);
+  color: var(--text); outline: none; width: 260px;
+}
+.toolbar input:focus { border-color: var(--accent-mid); }
+
+.btn {
+  padding: 9px 20px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 500;
+  font-family: 'Onest', sans-serif; cursor: pointer; border: none; transition: all .15s;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #162D4A; }
+.btn-secondary { background: var(--surface2); color: var(--text2); border: 1px solid var(--border); }
+.btn-secondary:hover { border-color: var(--border2); }
+.btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid #F5C0C0; }
+.btn-danger:hover { background: #F5C0C0; }
+.btn-sm { padding: 5px 12px; font-size: 12px; }
+
+.table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+table { width: 100%; border-collapse: collapse; }
+th { background: var(--surface2); font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+td { padding: 13px 16px; font-size: 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--bg); }
+.cell-name { font-weight: 500; color: var(--text); }
+.cell-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.badge {
+  display: inline-block; padding: 3px 10px; border-radius: 100px;
+  font-size: 11px; font-weight: 500; margin: 2px 2px 0 0;
+}
+.badge-blue { background: var(--accent-light); color: var(--accent); }
+.badge-green { background: var(--green-bg); color: var(--green); }
+.badge-amber { background: var(--amber-bg); color: var(--amber); }
+
+.risk-bar { display: flex; gap: 3px; margin-top: 4px; }
+.risk-seg { width: 14px; height: 5px; border-radius: 2px; background: var(--border); }
+.risk-seg.fill { background: var(--amber); }
+.risk-seg.fill-red { background: var(--red); }
+
+#modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+  display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px;
+}
+#modal-overlay.show { display: flex; }
+#modal {
+  background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.15); padding: 32px; width: 100%; max-width: 680px;
+  max-height: 90vh; overflow-y: auto; position: relative;
+}
+.modal-title { font-family: 'Unbounded', sans-serif; font-size: 15px; color: var(--accent); margin-bottom: 4px; }
+.modal-date { font-size: 12px; color: var(--text3); margin-bottom: 22px; }
+.close-btn { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 50%; background: var(--surface2); border: none; cursor: pointer; font-size: 16px; color: var(--text2); display: flex; align-items: center; justify-content: center; }
+.detail-section { margin-bottom: 18px; }
+.detail-sec-title { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text3); font-weight: 600; padding-bottom: 6px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
+.detail-row { display: flex; gap: 12px; padding: 5px 0; font-size: 13px; }
+.dk { color: var(--text3); min-width: 140px; flex-shrink: 0; }
+.dv { color: var(--text); flex: 1; word-break: break-word; }
+.modal-edit input, .modal-edit textarea {
+  width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font-size: 13px; font-family: 'Onest', sans-serif; background: var(--surface); color: var(--text);
+  outline: none; margin-top: 4px;
+}
+.modal-edit textarea { min-height: 70px; resize: vertical; }
+.modal-edit input:focus, .modal-edit textarea:focus { border-color: var(--accent-mid); }
+.modal-btns { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; border-top: 1px solid var(--border); padding-top: 16px; }
+
+#toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); padding: 11px 22px; border-radius: 100px; font-size: 13px; font-weight: 500; pointer-events: none; z-index: 999; opacity: 0; transition: opacity .3s; white-space: nowrap; }
+#toast.show { opacity: 1; }
+#toast.ok { background: var(--green); color: #fff; }
+#toast.err { background: var(--red); color: #fff; }
+
+.empty-state { text-align: center; padding: 60px 20px; color: var(--text3); font-size: 14px; }
+
+@media(max-width:700px) { .stats-row { grid-template-columns: 1fr 1fr; } th:nth-child(n+4), td:nth-child(n+4) { display: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <span class="logo">SIBASH<span>Brief</span><small>Адміністрування</small></span>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <span id="admin-user" style="font-size:12px;color:rgba(255,255,255,0.5)"></span>
+    <button class="btn btn-secondary btn-sm" onclick="logout()" id="logout-btn" style="display:none">Вийти</button>
+  </div>
+</header>
+
+<div id="login-screen">
+  <h2>Вхід до панелі</h2>
+  <p>Введіть пароль адміністратора для доступу до відповідей.</p>
+  <input type="password" id="pwd-input" placeholder="Пароль..." onkeydown="if(event.key==='Enter')doLogin()">
+  <button class="btn btn-primary" style="width:100%" onclick="doLogin()">Увійти →</button>
+  <div id="login-err" style="font-size:12px;color:#8A1A1A;margin-top:10px;display:none">Невірний пароль</div>
+</div>
+
+<div class="container" id="admin-panel" style="display:none">
+  <div class="stats-row" id="stats-row"></div>
+  <div class="toolbar">
+    <input type="text" placeholder="Пошук за назвою або метою..." id="search-input" oninput="filterTable()">
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-secondary" onclick="loadData()">↻ Оновити</button>
+      <button class="btn btn-danger" onclick="exportCSV()">↓ CSV</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>Проєкт</th>
+        <th>Тип</th>
+        <th>Аудиторія</th>
+        <th>Бюджет</th>
+        <th>Ризик</th>
+        <th style="text-align:right">Дії</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="empty-state" id="empty" style="display:none">Жодного брифу ще не надійшло</div>
+  </div>
+</div>
+
+<div id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div id="modal"></div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+let pwd = '';
+let allBriefs = [];
+let editId = null;
+
+const riskLabels = ['','Мінімальний','Низький','Середній','Високий','Критичний'];
+
+async function doLogin() {
+  const p = document.getElementById('pwd-input').value;
+  const res = await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:p})});
+  const j = await res.json();
+  if(j.ok) {
+    pwd = p;
+    document.getElementById('login-screen').style.display='none';
+    document.getElementById('admin-panel').style.display='block';
+    document.getElementById('logout-btn').style.display='';
+    loadData();
+  } else {
+    document.getElementById('login-err').style.display='block';
+  }
+}
+
+function logout() {
+  pwd=''; allBriefs=[];
+  document.getElementById('login-screen').style.display='';
+  document.getElementById('admin-panel').style.display='none';
+  document.getElementById('logout-btn').style.display='none';
+  document.getElementById('pwd-input').value='';
+}
+
+async function loadData() {
+  try {
+    const res = await fetch('/api/briefs',{headers:{'x-admin-password':pwd}});
+    const j = await res.json();
+    if(!j.ok) return toast('Помилка доступу','err');
+    allBriefs = j.briefs;
+    renderStats();
+    renderTable(allBriefs);
+  } catch(e) { toast('Помилка завантаження','err'); }
+}
+
+function renderStats() {
+  const total = allBriefs.length;
+  const withBudget = allBriefs.filter(b=>b.budget && !b.budget.includes('-')).length;
+  const avgRisk = total ? (allBriefs.reduce((s,b)=>s+(b.risk_level||0),0)/total).toFixed(1) : '-';
+  const today = allBriefs.filter(b=>b.created_at && b.created_at.startsWith(new Date().toISOString().slice(0,10))).length;
+  document.getElementById('stats-row').innerHTML = [
+    ['Всього брифів', total],
+    ['Сьогодні', today],
+    ['З бюджетом', withBudget],
+    ['Середній ризик', avgRisk+'/5'],
+  ].map(([l,v])=>`<div class="stat-card"><div class="stat-label">${l}</div><div class="stat-val">${v}</div></div>`).join('');
+}
+
+function renderTable(briefs) {
+  const tbody = document.getElementById('tbody');
+  const empty = document.getElementById('empty');
+  if(!briefs.length) { tbody.innerHTML=''; empty.style.display=''; return; }
+  empty.style.display='none';
+  tbody.innerHTML = briefs.map(b=>`
+    <tr>
+      <td><div class="cell-name">${esc(b.name||'Без назви')}</div><div class="cell-sub">${formatDate(b.created_at)}</div></td>
+      <td>${(b.type||'').split(', ').filter(Boolean).map(t=>`<span class="badge badge-blue">${esc(t)}</span>`).join('')||'-'}</td>
+      <td>${esc(b.audience||'-')}</td>
+      <td><span class="badge badge-green">${esc(b.budget||'-')}</span></td>
+      <td>
+        <div class="risk-bar">${[1,2,3,4,5].map(n=>`<div class="risk-seg ${n<=b.risk_level?(b.risk_level>=4?'fill-red':'fill'):''}"></div>`).join('')}</div>
+        <div class="cell-sub">${riskLabels[b.risk_level]||'-'}</div>
+      </td>
+      <td style="text-align:right;white-space:nowrap">
+        <button class="btn btn-secondary btn-sm" onclick="viewBrief(${b.id})" style="margin-right:4px">Переглянути</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteBrief(${b.id})">✕</button>
+      </td>
+    </tr>`).join('');
+}
+
+function filterTable() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  renderTable(allBriefs.filter(b=>(b.name||'').toLowerCase().includes(q)||(b.goal||'').toLowerCase().includes(q)));
+}
+
+function viewBrief(id) {
+  const b = allBriefs.find(x=>x.id===id);
+  if(!b) return;
+  editId = id;
+  const sections = [
+    { title:'Проєкт', rows:[['Назва',b.name],['Тип',b.type],['Мета',b.goal],['Опис',b.description]] },
+    { title:'Аудиторія', rows:[['Категорія',b.audience],['Вік',b.audience_age],['Опис',b.audience_desc]] },
+    { title:'Функції', rows:[['Функції',b.features],['Додатково',b.custom_feature],['Інтеграції',b.integration]] },
+    { title:'Ресурси', rows:[['Дедлайн',b.deadline],['Бюджет',b.budget],['Команда',b.team],['Розмір',b.team_size],['Пріоритети',b.priority],['Ризик',b.risk_level+'/5 - '+(riskLabels[b.risk_level]||'')]] },
+    { title:'Критерії та нотатки', rows:[['Критерії успіху',b.success_criteria],['Нотатки',b.notes]] }
+  ];
+  document.getElementById('modal').innerHTML = `
+    <button class="close-btn" onclick="closeModal()">×</button>
+    <div class="modal-title">${esc(b.name||'Без назви')}</div>
+    <div class="modal-date">Подано: ${formatDate(b.created_at)} · ID #${b.id}</div>
+    <div id="modal-view">
+      ${sections.map(sec=>`
+        <div class="detail-section">
+          <div class="detail-sec-title">${sec.title}</div>
+          ${sec.rows.map(r=>`<div class="detail-row"><span class="dk">${r[0]}</span><span class="dv">${esc(r[1]||'-')}</span></div>`).join('')}
+        </div>`).join('')}
+    </div>
+    <div class="modal-btns">
+      <button class="btn btn-secondary" onclick="startEdit(${id})">Редагувати</button>
+      <button class="btn btn-danger" onclick="deleteBrief(${id})">Видалити</button>
+    </div>`;
+  document.getElementById('modal-overlay').classList.add('show');
+}
+
+function startEdit(id) {
+  const b = allBriefs.find(x=>x.id===id);
+  if(!b) return;
+  const fields = [
+    ['name','Назва','text'],['type','Тип','text'],['goal','Мета','text'],
+    ['description','Опис','textarea'],['audience','Аудиторія','text'],
+    ['audience_age','Вікова група','text'],['audience_desc','Опис аудиторії','textarea'],
+    ['features','Функції','textarea'],['custom_feature','Додаткові функції','text'],
+    ['integration','Інтеграції','text'],['deadline','Дедлайн','text'],
+    ['budget','Бюджет','text'],['team','Команда','text'],
+    ['team_size','Розмір команди','text'],['priority','Пріоритети','text'],
+    ['success_criteria','Критерії успіху','textarea'],['notes','Нотатки','textarea'],
+  ];
+  document.getElementById('modal-view').innerHTML = `
+    <div class="modal-edit">
+      ${fields.map(([k,label,type])=>`
+        <div class="field" style="margin-bottom:14px">
+          <label style="font-size:12px;color:var(--text3);margin-bottom:3px;display:block">${label}</label>
+          ${type==='textarea'
+            ? `<textarea id="edit-${k}">${esc(b[k]||'')}</textarea>`
+            : `<input type="text" id="edit-${k}" value="${esc(b[k]||'')}">`}
+        </div>`).join('')}
+    </div>`;
+  document.querySelector('#modal .modal-btns').innerHTML = `
+    <button class="btn btn-secondary" onclick="viewBrief(${id})">Скасувати</button>
+    <button class="btn btn-primary" onclick="saveEdit(${id})">Зберегти зміни</button>`;
+}
+
+async function saveEdit(id) {
+  const fields = ['name','type','goal','description','audience','audience_age','audience_desc','features','custom_feature','integration','deadline','budget','team','team_size','priority','success_criteria','notes'];
+  const data = {};
+  fields.forEach(k=>{ const el=document.getElementById('edit-'+k); if(el) data[k]=el.value; });
+  try {
+    const res = await fetch('/api/briefs/'+id,{method:'PUT',headers:{'Content-Type':'application/json','x-admin-password':pwd},body:JSON.stringify(data)});
+    const j = await res.json();
+    if(!j.ok) throw new Error();
+    toast('Збережено!');
+    closeModal();
+    loadData();
+  } catch(e) { toast('Помилка збереження','err'); }
+}
+
+async function deleteBrief(id) {
+  if(!confirm('Видалити цей бриф?')) return;
+  try {
+    await fetch('/api/briefs/'+id,{method:'DELETE',headers:{'x-admin-password':pwd}});
+    closeModal();
+    loadData();
+    toast('Видалено');
+  } catch(e) { toast('Помилка','err'); }
+}
+
+function closeModal() { document.getElementById('modal-overlay').classList.remove('show'); }
+
+function exportCSV() {
+  const cols = ['id','created_at','name','type','goal','audience','budget','deadline','risk_level','features','notes'];
+  const rows = [cols.join(',')];
+  allBriefs.forEach(b=>rows.push(cols.map(c=>'"'+(String(b[c]||'')).replace(/"/g,'""')+'"').join(',')));
+  const blob = new Blob(['\uFEFF'+rows.join('\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='briefs.csv'; a.click();
+}
+
+function formatDate(s) {
+  if(!s) return '-';
+  return new Date(s).toLocaleDateString('uk-UA',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function toast(msg, type='ok') {
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.className='show '+(type==='err'?'err':'ok');
+  setTimeout(()=>el.className='',2500);
+}
+</script>
+</body>
+</html>

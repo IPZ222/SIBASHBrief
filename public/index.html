@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бриф - IT-проєкт</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #F5F3EE;
+  --surface: #FFFFFF;
+  --surface2: #EDEBE5;
+  --border: #D8D5CC;
+  --border2: #C8C4BB;
+  --text: #1A1916;
+  --text2: #5C5A55;
+  --text3: #9A978F;
+  --accent: #1E3A5F;
+  --accent-light: #EBF0F7;
+  --accent-mid: #5B82A8;
+  --green: #1D6B4A;
+  --green-bg: #E5F2EC;
+  --amber: #8A5A00;
+  --amber-bg: #FEF3DA;
+  --red: #8A1A1A;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 2px 16px rgba(0,0,0,0.06);
+}
+
+body {
+  font-family: 'Onest', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 0 0 80px;
+}
+
+header {
+  background: var(--accent);
+  color: #fff;
+  padding: 28px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.logo {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.logo span { color: #7EB8E8; }
+
+.header-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  font-weight: 300;
+}
+
+.container { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+.progress-wrap { margin-bottom: 36px; }
+.step-labels { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.step-label { font-size: 11px; color: var(--text3); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; transition: color .3s; }
+.step-label.active { color: var(--accent); }
+.step-label.done { color: var(--green); }
+.progress-track { height: 3px; background: var(--border); border-radius: 2px; position: relative; z-index: 1; }
+.progress-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width .4s cubic-bezier(.4,0,.2,1); z-index: 1; }
+.step-dots { display: flex; justify-content: space-between; margin-top: -9px; padding: 0 1px; z-index: 2; }
+.step-dot-el { width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--border); transition: all .3s;  z-index: 3; }
+.step-dot-el.done { background: var(--green); border-color: var(--green); }
+.step-dot-el.active { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 32px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+  animation: slideIn .3s ease;
+}
+
+@keyframes slideIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+.card-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--accent);
+}
+
+.card-desc { font-size: 13px; color: var(--text3); margin-bottom: 28px; line-height: 1.6; }
+
+/* Fields */
+.field { margin-bottom: 22px; }
+.field:last-child { margin-bottom: 0; }
+label { display: block; font-size: 13px; font-weight: 500; color: var(--text2); margin-bottom: 7px; }
+label .req { color: var(--accent-mid); }
+
+input[type=text], input[type=date], select, textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-family: 'Onest', sans-serif;
+  transition: border .2s, box-shadow .2s;
+  outline: none;
+  appearance: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent-mid);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239A978F' fill='none' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 7px 16px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 13px;
+  font-family: 'Onest', sans-serif;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--text2);
+  transition: all .15s;
+  user-select: none;
+}
+.chip:hover { border-color: var(--accent-mid); color: var(--accent); }
+.chip.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
+
+.risk-row { display: flex; gap: 6px; margin-top: 8px; align-items: center; }
+.risk-btn {
+  width: 48px; height: 48px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  cursor: pointer; background: var(--surface); color: var(--text3);
+  font-size: 20px; display: flex; align-items: center; justify-content: center;
+  transition: all .15s; user-select: none; font-family: 'Onest', sans-serif; font-weight: 500;
+}
+.risk-btn:hover { border-color: var(--amber); }
+.risk-btn.active { background: var(--amber-bg); border-color: var(--amber); color: var(--amber); }
+.risk-label { font-size: 13px; color: var(--text2); margin-left: 10px; font-weight: 500; }
+
+.summary-section { margin-bottom: 20px; }
+.summary-section-title {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 1px;
+  color: var(--text3); font-weight: 600; margin-bottom: 10px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border);
+}
+.summary-row { display: flex; gap: 12px; padding: 7px 0; font-size: 13px; }
+.sk { color: var(--text3); min-width: 150px; flex-shrink: 0; }
+.sv { color: var(--text); flex: 1; word-break: break-word; }
+
+.btn-row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; }
+.btn {
+  padding: 11px 26px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 500;
+  font-family: 'Onest', sans-serif; cursor: pointer; border: none; transition: all .15s;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #162D4A; }
+.btn-secondary { background: var(--surface2); color: var(--text2); border: 1px solid var(--border); }
+.btn-secondary:hover { border-color: var(--border2); }
+.btn-success { background: var(--green); color: #fff; }
+.btn-success:hover { background: #15503A; }
+
+#toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+  padding: 12px 24px; border-radius: 100px; font-size: 13px; font-weight: 500;
+  pointer-events: none; z-index: 999; opacity: 0; transition: opacity .3s;
+  white-space: nowrap;
+}
+#toast.show { opacity: 1; }
+#toast.ok { background: var(--green); color: #fff; }
+#toast.err { background: var(--red); color: #fff; }
+
+#success-screen {
+  display: none; text-align: center; padding: 60px 40px;
+  background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border);
+}
+.success-icon { font-size: 56px; margin-bottom: 20px; }
+.success-title { font-family: 'Unbounded', sans-serif; font-size: 20px; margin-bottom: 10px; color: var(--green); }
+.success-sub { font-size: 14px; color: var(--text2); line-height: 1.7; margin-bottom: 28px; }
+
+@media(max-width:600px) {
+  header { padding: 18px 20px; flex-direction: column; gap: 6px; text-align: center; }
+  .card { padding: 22px 18px; }
+  .row2 { grid-template-columns: 1fr; }
+  .sk { min-width: 110px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">SIBASH<span>Brief</span></div>
+    <div class="header-sub">Форма збору вимог до проєкту</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="progress-wrap" id="progress-wrap"></div>
+
+  <div id="form-wrap">
+    <div id="step-content"></div>
+    <div class="btn-row" id="btn-row"></div>
+  </div>
+
+  <div id="success-screen">
+    <div class="success-icon">✅</div>
+    <div class="success-title">Бриф надіслано!</div>
+    <div class="success-sub">Дякуємо - ваші вимоги до проєкту отримано.<br>Ми розглянемо їх і зв'яжемося з вами найближчим часом.</div>
+    <button class="btn btn-secondary" onclick="resetAll()">Заповнити ще один бриф</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const STEPS = ['Проєкт','Аудиторія','Функції','Ресурси','Підсумок'];
+
+const fd = {
+  name:'', type:[], goal:'', description:'',
+  audience:[], audienceAge:'', audienceDesc:'',
+  features:[], customFeature:'', integration:[],
+  deadline:'', budget:'', team:'', teamSize:'',
+  priority:[], riskLevel:3, successCriteria:'', notes:''
+};
+
+let step = 0;
+
+function renderProgress() {
+  const pct = (step / (STEPS.length - 1)) * 100;
+  document.getElementById('progress-wrap').innerHTML = `
+    <div class="step-labels">${STEPS.map((s,i)=>`<div class="step-label ${i<step?'done':i===step?'active':''}">${s}</div>`).join('')}</div>
+    <div class="progress-track">
+      <div class="progress-fill" style="width:${pct}%"></div>
+    </div>
+    <div class="step-dots">${STEPS.map((_,i)=>`<div class="step-dot-el ${i<step?'done':i===step?'active':''}"></div>`).join('')}</div>`;
+}
+
+function renderStep() {
+  renderProgress();
+  const wrap = document.getElementById('step-content');
+  const btns = document.getElementById('btn-row');
+
+  if (step === 0) {
+    wrap.innerHTML = s0(); btns.innerHTML = `<button class="btn btn-primary" onclick="next()">Далі →</button>`;
+  } else if (step === 1) {
+    wrap.innerHTML = s1(); btns.innerHTML = `<button class="btn btn-secondary" onclick="prev()">← Назад</button><button class="btn btn-primary" onclick="next()">Далі →</button>`;
+  } else if (step === 2) {
+    wrap.innerHTML = s2(); btns.innerHTML = `<button class="btn btn-secondary" onclick="prev()">← Назад</button><button class="btn btn-primary" onclick="next()">Далі →</button>`;
+  } else if (step === 3) {
+    wrap.innerHTML = s3(); btns.innerHTML = `<button class="btn btn-secondary" onclick="prev()">← Назад</button><button class="btn btn-primary" onclick="next()">Переглянути →</button>`;
+  } else if (step === 4) {
+    wrap.innerHTML = s4(); btns.innerHTML = `<button class="btn btn-secondary" onclick="prev()">← Редагувати</button><button class="btn btn-success" onclick="submit()">✓ Надіслати бриф</button>`;
+  }
+
+  bindAll();
+}
+
+function s0() {
+  const types=['Вебзастосунок','Мобільний застосунок','Desktop-програма','API / Сервіс','CRM / ERP','Платформа даних','IoT / Embedded','Інше'];
+  return `<div class="card">
+    <div class="card-title">Крок 1 - Загальна інформація</div>
+    <div class="card-desc">Розкажіть про свій проєкт: що це, навіщо і яка головна мета.</div>
+    <div class="field"><label>Назва проєкту <span class="req">*</span></label><input type="text" id="f-name" value="${esc(fd.name)}" placeholder="Наприклад: UniScheduler"></div>
+    <div class="field"><label>Тип проєкту <span class="req">*</span> <span style="font-weight:300;color:var(--text3)">(можна декілька)</span></label>
+      <div class="chip-group">${types.map(t=>`<div class="chip ${fd.type.includes(t)?'active':''}" data-g="type" data-v="${t}">${t}</div>`).join('')}</div>
+    </div>
+    <div class="field"><label>Основна мета <span class="req">*</span></label><input type="text" id="f-goal" value="${esc(fd.goal)}" placeholder="Яку проблему вирішує проєкт?"></div>
+    <div class="field"><label>Детальний опис</label><textarea id="f-description" placeholder="Контекст, ідея, що надихнуло, унікальність рішення...">${esc(fd.description)}</textarea></div>
+  </div>`;
+}
+
+function s1() {
+  const aud=['Студенти','Школярі','Бізнес (B2B)','Споживачі (B2C)','Держустанови','Розробники / ІТ','Медпрацівники','Освітяни','Інше'];
+  const age=['До 18','18–25','26–35','36–50','50+','Будь-який'];
+  return `<div class="card">
+    <div class="card-title">Крок 2 - Цільова аудиторія</div>
+    <div class="card-desc">Хто буде використовувати ваш продукт? Чим краще ви знаєте свого користувача - тим точніші вимоги.</div>
+    <div class="field"><label>Категорія користувачів <span style="font-weight:300;color:var(--text3)">(можна декілька)</span></label>
+      <div class="chip-group">${aud.map(t=>`<div class="chip ${fd.audience.includes(t)?'active':''}" data-g="audience" data-v="${t}">${t}</div>`).join('')}</div>
+    </div>
+    <div class="field"><label>Вікова група</label>
+      <div class="chip-group">${age.map(t=>`<div class="chip ${fd.audienceAge===t?'active':''}" data-g="audienceAge" data-v="${t}">${t}</div>`).join('')}</div>
+    </div>
+    <div class="field"><label>Опис типового користувача</label><textarea id="f-audienceDesc" placeholder="Чим займається, яку задачу вирішує, рівень технічної підготовки...">${esc(fd.audienceDesc)}</textarea></div>
+  </div>`;
+}
+
+function s2() {
+  const feat=['Реєстрація / авторизація','Профіль користувача','Пошук і фільтрація','Сповіщення / Push','Платіжна система','Адмін-панель','Аналітика і звіти','Чат / Підтримка','Карти / Геолокація','Медіа (фото, відео)','Завантаження файлів','API-інтеграції','Мультимовність','Офлайн-режим','Темна тема'];
+  const integ=['Google / Firebase','Apple','Telegram Bot','Stripe','LiqPay','Monobank','1С / ERP','Власний API','CRM-система','SMS / Email сервіс','Немає / Поки не знаю'];
+  return `<div class="card">
+    <div class="card-title">Крок 3 - Функціональні вимоги</div>
+    <div class="card-desc">Які функції повинна мати ваша система? Оберіть із готових варіантів або вкажіть власні.</div>
+    <div class="field"><label>Необхідні функції <span style="font-weight:300;color:var(--text3)">(усі потрібні)</span></label>
+      <div class="chip-group">${feat.map(t=>`<div class="chip ${fd.features.includes(t)?'active':''}" data-g="features" data-v="${t}">${t}</div>`).join('')}</div>
+    </div>
+    <div class="field"><label>Інші функції</label><input type="text" id="f-customFeature" value="${esc(fd.customFeature)}" placeholder="Вкажіть через кому..."></div>
+    <div class="field"><label>Необхідні інтеграції</label>
+      <div class="chip-group">${integ.map(t=>`<div class="chip ${fd.integration.includes(t)?'active':''}" data-g="integration" data-v="${t}">${t}</div>`).join('')}</div>
+    </div>
+  </div>`;
+}
+
+function s3() {
+  const prio=['Швидкість розробки','Якість / надійність','Мінімальний бюджет','Масштабованість','Безпека даних','UX / Зручність','Унікальний дизайн'];
+  const riskLabels=['','Мінімальний','Низький','Середній','Високий','Критичний'];
+  return `<div class="card">
+    <div class="card-title">Крок 4 - Ресурси, строки, ризики</div>
+    <div class="card-desc">Бюджет, дедлайн і рівень невизначеності - ключові обмеження вашого проєкту.</div>
+    <div class="row2">
+      <div class="field"><label>Бажаний дедлайн</label><input type="date" id="f-deadline" value="${fd.deadline}"></div>
+      <div class="field"><label>Орієнтовний бюджет</label>
+        <select id="f-budget">
+          ${['- не визначено -','до $500','$500 – $2 000','$2 000 – $10 000','$10 000 – $50 000','$50 000+'].map(v=>`<option value="${v}" ${fd.budget===v?'selected':''}>${v}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Команда</label>
+        <select id="f-team">
+          ${['- не визначено -','Виконуватиму сам(а)','Є частина команди','Потрібна готова команда','Аутсорс / підрядник'].map(v=>`<option value="${v}" ${fd.team===v?'selected':''}>${v}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field"><label>Розмір команди</label>
+        <select id="f-teamSize">
+          ${['- не визначено -','1 особа','2–3 особи','4–7 осіб','8–15 осіб','15+'].map(v=>`<option value="${v}" ${fd.teamSize===v?'selected':''}>${v}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Пріоритети проєкту</label>
+      <div class="chip-group">${prio.map(t=>`<div class="chip ${fd.priority.includes(t)?'active':''}" data-g="priority" data-v="${t}">${t}</div>`).join('')}</div>
+    </div>
+    <div class="field">
+      <label>Рівень невизначеності / ризику</label>
+      <div class="risk-row">
+        ${[1,2,3,4,5].map(n=>`<div class="risk-btn ${fd.riskLevel>=n?'active':''}" onclick="setRisk(${n})">${n}</div>`).join('')}
+        <div class="risk-label" id="risk-lbl">${riskLabels[fd.riskLevel]}</div>
+      </div>
+    </div>
+    <div class="field"><label>Критерії успіху</label><textarea id="f-successCriteria" placeholder="Як ви зрозумієте, що проєкт виконано успішно?">${esc(fd.successCriteria)}</textarea></div>
+    <div class="field"><label>Додаткові побажання або нотатки</label><textarea id="f-notes" placeholder="Будь-яка інша важлива інформація...">${esc(fd.notes)}</textarea></div>
+  </div>`;
+}
+
+function s4() {
+  const riskLabels=['','Мінімальний','Низький','Середній','Високий','Критичний'];
+  const secs = [
+    { title: 'Проєкт', rows: [['Назва',fd.name],['Тип',fd.type.join(', ')],['Мета',fd.goal],['Опис',fd.description]] },
+    { title: 'Аудиторія', rows: [['Категорія',fd.audience.join(', ')],['Вік',fd.audienceAge],['Опис користувача',fd.audienceDesc]] },
+    { title: 'Функції', rows: [['Функції',fd.features.join(', ')],['Додатково',fd.customFeature],['Інтеграції',fd.integration.join(', ')]] },
+    { title: 'Ресурси та ризики', rows: [['Дедлайн',fd.deadline],['Бюджет',fd.budget],['Команда',fd.team],['Розмір',fd.teamSize],['Пріоритети',fd.priority.join(', ')],['Рівень ризику',fd.riskLevel+'/5 - '+riskLabels[fd.riskLevel]],['Критерії успіху',fd.successCriteria],['Нотатки',fd.notes]] }
+  ];
+  return `<div class="card">
+    <div class="card-title">Підсумок брифу</div>
+    <div class="card-desc">Перевірте дані перед відправкою. Якщо потрібно щось змінити - натисніть «Редагувати».</div>
+    ${secs.map(sec=>`
+      <div class="summary-section">
+        <div class="summary-section-title">${sec.title}</div>
+        ${sec.rows.map(r=>`<div class="summary-row"><span class="sk">${r[0]}</span><span class="sv">${esc(r[1]||'-')}</span></div>`).join('')}
+      </div>`).join('')}
+  </div>`;
+}
+
+function bindAll() {
+  document.querySelectorAll('.chip').forEach(el=>{
+    el.addEventListener('click', function() {
+      const g=this.dataset.g, v=this.dataset.v;
+      if (Array.isArray(fd[g])) {
+        const i=fd[g].indexOf(v);
+        if(i>-1) fd[g].splice(i,1); else fd[g].push(v);
+        this.classList.toggle('active');
+      } else {
+        fd[g]=v;
+        document.querySelectorAll(`[data-g="${g}"]`).forEach(c=>c.classList.remove('active'));
+        this.classList.add('active');
+      }
+    });
+  });
+  const m=[['f-name','name'],['f-goal','goal'],['f-description','description'],['f-audienceDesc','audienceDesc'],['f-customFeature','customFeature'],['f-deadline','deadline'],['f-budget','budget'],['f-team','team'],['f-teamSize','teamSize'],['f-successCriteria','successCriteria'],['f-notes','notes']];
+  m.forEach(([id,k])=>{const el=document.getElementById(id);if(el){el.addEventListener('input',()=>fd[k]=el.value);el.addEventListener('change',()=>fd[k]=el.value);}});
+}
+
+function collect() {
+  const m=[['f-name','name'],['f-goal','goal'],['f-description','description'],['f-audienceDesc','audienceDesc'],['f-customFeature','customFeature'],['f-deadline','deadline'],['f-budget','budget'],['f-team','team'],['f-teamSize','teamSize'],['f-successCriteria','successCriteria'],['f-notes','notes']];
+  m.forEach(([id,k])=>{const el=document.getElementById(id);if(el) fd[k]=el.value;});
+}
+
+function setRisk(n) {
+  fd.riskLevel=n;
+  const labels=['','Мінімальний','Низький','Середній','Високий','Критичний'];
+  document.querySelectorAll('.risk-btn').forEach((b,i)=>b.classList.toggle('active',i<n));
+  const lbl=document.getElementById('risk-lbl'); if(lbl) lbl.textContent=labels[n];
+}
+
+function next() {
+  collect();
+  if(step===0 && !fd.name.trim()) return toast('Введіть назву проєкту','err');
+  if(step===0 && !fd.goal.trim()) return toast('Вкажіть мету проєкту','err');
+  step++; renderStep(); window.scrollTo({top:0,behavior:'smooth'});
+}
+function prev() { collect(); step--; renderStep(); window.scrollTo({top:0,behavior:'smooth'}); }
+
+async function submit() {
+  try {
+    const res = await fetch('/api/briefs', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({...fd, type:[...fd.type], audience:[...fd.audience], features:[...fd.features], integration:[...fd.integration], priority:[...fd.priority]})
+    });
+    const json = await res.json();
+    if(!json.ok) throw new Error(json.error);
+    document.getElementById('form-wrap').style.display='none';
+    document.getElementById('progress-wrap').style.display='none';
+    document.getElementById('success-screen').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  } catch(e) {
+    toast('Помилка відправки: '+e.message,'err');
+  }
+}
+
+function resetAll() {
+  Object.keys(fd).forEach(k=>{ if(Array.isArray(fd[k])) fd[k]=[]; else if(k==='riskLevel') fd[k]=3; else fd[k]=''; });
+  step=0;
+  document.getElementById('form-wrap').style.display='';
+  document.getElementById('progress-wrap').style.display='';
+  document.getElementById('success-screen').style.display='none';
+  renderStep();
+}
+
+function toast(msg, type='ok') {
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.className='show '+(type==='err'?'err':'ok');
+  setTimeout(()=>el.className='',2500);
+}
+
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+renderStep();
+</script>
+</body>
+</html>
